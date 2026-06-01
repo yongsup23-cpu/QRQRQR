@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교육생 QR 출석관리</title>
+<style>
+  :root{--bg:#f3f6fb;--card:#fff;--line:#dbe4f0;--text:#1f2937;--muted:#64748b;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#f59e0b;--dark:#0f172a;}
+  *{box-sizing:border-box} body{margin:0;font-family:Arial,'Malgun Gothic','맑은 고딕',sans-serif;background:var(--bg);color:var(--text)}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 16px 40px}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}.title h1{margin:0;font-size:28px;color:var(--dark)}.title p{margin:8px 0 0;color:var(--muted);line-height:1.45}.badge{display:inline-flex;align-items:center;gap:8px;background:#e0f2fe;color:#075985;padding:9px 13px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px rgba(15,23,42,.07);overflow:hidden}.card-h{padding:16px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,#f8fafc)}.card-h h2{margin:0;font-size:18px}.card-h p{margin:6px 0 0;color:var(--muted);font-size:13px}.card-b{padding:18px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.field label{font-size:13px;color:#475569;font-weight:800}.input,.select{height:40px;border:1px solid #cbd5e1;border-radius:12px;padding:0 12px;font-size:14px;background:#fff;outline:none}.input:focus,.select:focus{border-color:#60a5fa;box-shadow:0 0 0 4px rgba(96,165,250,.18)}.btn{height:40px;border:0;border-radius:12px;padding:0 14px;font-weight:900;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 7px 14px rgba(37,99,235,.18)}.btn:hover{filter:brightness(1.05)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.gray{background:#475569}.btn.amber{background:var(--amber);color:#111827}.btn.light{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;box-shadow:none}.btn:disabled{opacity:.55;cursor:not-allowed}.upload{border:1px dashed #93c5fd;background:#eff6ff;border-radius:16px;padding:14px;margin:12px 0}.upload input{display:block;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{padding:15px;border-radius:15px;background:#f8fafc;border:1px solid var(--line)}.stat b{display:block;font-size:24px;color:var(--dark)}.stat span{font-size:13px;color:var(--muted);font-weight:800}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #e5e7eb;padding:9px 8px;text-align:left;vertical-align:middle}th{background:#f8fafc;color:#334155;font-weight:900;position:sticky;top:0}.table-wrap{max-height:420px;overflow:auto;border:1px solid #e5e7eb;border-radius:14px}.status{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:900}.status.y{background:#dcfce7;color:#166534}.status.n{background:#fee2e2;color:#991b1b}.qrbox{text-align:center}.qrbox img{width:220px;height:220px;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff}.urlbox{word-break:break-all;background:#f8fafc;border:1px solid #e5e7eb;border-radius:13px;padding:10px;color:#334155;font-size:13px;line-height:1.45}.notice{border-left:4px solid var(--blue);background:#eff6ff;padding:12px 14px;border-radius:12px;color:#1e3a8a;line-height:1.55;font-size:13px;margin-top:12px}.danger{border-left-color:var(--red);background:#fff1f2;color:#9f1239}.checkin{max-width:560px;margin:0 auto;padding:18px}.checkin .card{margin-top:18px}.big{font-size:26px;font-weight:900;color:var(--dark);margin:0 0 8px}.result{margin-top:12px;padding:14px;border-radius:14px;border:1px solid #bbf7d0;background:#f0fdf4;color:#14532d;line-height:1.55;font-weight:800}.result.warn{border-color:#fdba74;background:#fff7ed;color:#9a3412}.result.err{border-color:#fecaca;background:#fef2f2;color:#991b1b}.hidden{display:none!important}.search{margin:10px 0 12px}.small{font-size:12px;color:var(--muted);line-height:1.5}.pill{display:inline-flex;padding:5px 9px;border-radius:999px;background:#f1f5f9;color:#334155;font-size:12px;font-weight:800;margin:2px}.footer{margin-top:16px;color:#64748b;font-size:12px;text-align:center;line-height:1.5}@media(max-width:900px){.grid{grid-template-columns:1fr}.top{display:block}.badge{margin-top:12px}.stats{grid-template-columns:1fr 1fr 1fr}.wrap{padding:16px 12px 30px}.title h1{font-size:23px}}@media(max-width:520px){.stats{grid-template-columns:1fr}.row .btn,.row .input,.row .select{width:100%}.qrbox img{width:200px;height:200px}}
+</style>
+</head>
+<body>
+<div id="adminPage" class="wrap hidden">
+  <div class="top">
+    <div class="title"><h1>교육생 QR 출석관리</h1><p>교육생 명단을 등록·업로드하고, QR 출석 인증 및 출석 현황을 관리합니다.</p></div>
+    <div class="badge">QR 출석 링크 고정형</div>
+  </div>
+  <div class="grid">
+    <section class="card">
+      <div class="card-h"><h2>교육생 등록 / 업로드</h2><p>직접 추가하거나 엑셀 양식을 내려받아 명단을 일괄 업로드하세요.</p></div>
+      <div class="card-b">
+        <div class="row">
+          <input id="nameInput" class="input" placeholder="성명" style="flex:1;min-width:130px">
+          <input id="deptInput" class="input" placeholder="소속" style="flex:1;min-width:130px">
+          <input id="phoneInput" class="input" placeholder="휴대폰/사번" style="flex:1;min-width:130px">
+          <button id="addBtn" class="btn green">교육생 추가</button>
+        </div>
+        <div class="upload">
+          <b>엑셀 업로드</b>
+          <div class="small">권장 양식: 성명, 소속, 휴대폰/사번, 차수. CSV, XLS 파일을 지원합니다. XLSX는 브라우저 보안상 단일 HTML에서 제한될 수 있어 CSV/XLS를 권장합니다.</div>
+          <input id="fileInput" type="file" accept=".csv,.xls,.html,.txt">
+        </div>
+        <div class="row">
+          <button id="templateBtn" class="btn light">엑셀 양식 다운로드</button>
+          <button id="exportListBtn" class="btn gray">교육생 명단 다운로드</button>
+          <button id="downloadHtmlBtn" class="btn amber">명단 반영 HTML 다운로드</button>
+          <button id="deleteAllBtn" class="btn red">교육생 리스트 일괄 삭제</button>
+        </div>
+        <div class="notice">중요: QR 출석 화면에서 교육생 명단이 보이려면, 명단 업로드 후 <b>명단 반영 HTML 다운로드</b>를 눌러 생성된 파일을 웹에 게시해야 합니다. QR은 그 게시된 HTML의 출석 화면을 열어 명단을 확인합니다.</div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-h"><h2>QR 출석 인증</h2><p>QR은 이 HTML의 출석 인증 화면으로 연결됩니다.</p></div>
+      <div class="card-b qrbox">
+        <img id="qrImg" alt="출석 QR코드">
+        <div class="urlbox" id="checkinUrl"></div>
+        <div class="field" style="text-align:left;margin-top:12px">
+          <label>휴대폰 QR용 게시주소 입력</label>
+          <input id="publicUrlInput" class="input" placeholder="예: https://회사주소.github.io/attendance.html">
+          <div class="small">PC에서 파일로 열면 QR이 휴대폰에서 열리지 않습니다. 명단 반영 HTML을 웹에 올린 뒤, 그 https 주소를 입력하면 QR이 해당 주소의 출석 화면으로 고정됩니다.</div>
+        </div>
+        <div class="row" style="justify-content:center;margin-top:10px">
+          <button id="applyPublicUrlBtn" class="btn green">게시주소 QR 반영</button>
+          <button id="clearPublicUrlBtn" class="btn light">게시주소 초기화</button>
+        </div>
+        <div class="row" style="justify-content:center;margin-top:10px">
+          <button id="openCheckinBtn" class="btn">출석 화면 열기</button>
+          <button id="copyUrlBtn" class="btn light">출석 링크 복사</button>
+        </div>
+        <div class="notice danger">로컬 파일(file://) 상태에서 QR을 휴대폰으로 찍으면 PC에 저장된 명단을 읽을 수 없습니다. 반드시 명단 반영 HTML을 다운로드한 후 GitHub Pages, 사내 서버, Render 등에 올린 주소로 접속해야 합니다.</div>
+      </div>
+    </section>
+  </div>
+  <section class="card" style="margin-top:16px">
+    <div class="card-h"><h2>실시간 현황</h2><p>현재 브라우저에 저장된 출석 현황입니다.</p></div>
+    <div class="card-b">
+      <div class="stats"><div class="stat"><b id="totalCount">0</b><span>전체 교육생</span></div><div class="stat"><b id="attendedCount">0</b><span>출석 완료</span></div><div class="stat"><b id="pendingCount">0</b><span>미출석</span></div></div>
+      <div class="row" style="margin-bottom:10px"><input id="searchInput" class="input" placeholder="성명/소속 검색" style="flex:1"><button id="downloadAttendanceBtn" class="btn gray">출석이력 다운로드</button><button id="resetAttendanceBtn" class="btn red">출석 초기화</button></div>
+      <div class="table-wrap"><table><thead><tr><th>No</th><th>성명</th><th>소속</th><th>휴대폰/사번</th><th>차수</th><th>상태</th><th>출석시각</th><th>관리</th></tr></thead><tbody id="studentTbody"></tbody></table></div>
+    </div>
+  </section>
+  <div class="footer">단일 HTML 버전입니다. 여러 기기에서 동시에 출석 결과를 중앙으로 모으려면 서버/DB 연동이 필요합니다.</div>
+</div>
+
+<div id="checkinPage" class="checkin hidden">
+  <div class="card">
+    <div class="card-b">
+      <p class="big">QR 출석 인증</p>
+      <p class="small">성명을 입력하거나 목록에서 선택해 출석 인증을 진행하세요.</p>
+      <div class="field"><label>성명</label><input id="checkName" class="input" placeholder="이름 입력"></div>
+      <button id="checkBtn" class="btn green" style="width:100%">출석 인증</button>
+      <div id="checkResult"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2>교육생 확인</h2><p>이 QR 출석 화면에 반영된 교육생 리스트입니다.</p></div>
+    <div class="card-b">
+      <input id="checkSearch" class="input search" placeholder="교육생 검색">
+      <div id="checkList" style="max-height:360px;overflow:auto"></div>
+      <div class="notice">목록이 비어 있다면 관리자 화면에서 명단 업로드 후 <b>명단 반영 HTML 다운로드</b>로 새 파일을 만들고, 그 파일을 웹에 게시한 뒤 QR을 사용해야 합니다.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY='qr_attendance_students_v3';
+const ATTEND_KEY='qr_attendance_records_v3';
+const EMBEDDED_STUDENTS = [];
+const EMBEDDED_PUBLIC_URL = '';
+const PUBLIC_URL_KEY = 'qr_attendance_public_url_v3';
+let students=[]; let attendance={};
+function $(id){return document.getElementById(id)}
+function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]))}
+function normalizeStudent(x,i){return {id:x.id||('S'+Date.now()+Math.random().toString(16).slice(2)), name:String(x.name||x['성명']||x['이름']||'').trim(), dept:String(x.dept||x['소속']||'').trim(), phone:String(x.phone||x['휴대폰/사번']||x['휴대폰']||x['사번']||'').trim(), round:String(x.round||x['차수']||'').trim()}}
+function load(){
+  try{students=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')||[]}catch(e){students=[]}
+  if(!students.length && Array.isArray(EMBEDDED_STUDENTS) && EMBEDDED_STUDENTS.length){students=EMBEDDED_STUDENTS.map(normalizeStudent); saveStudents();}
+  try{attendance=JSON.parse(localStorage.getItem(ATTEND_KEY)||'{}')}catch(e){attendance={}}
+}
+function saveStudents(){localStorage.setItem(STORAGE_KEY,JSON.stringify(students))}
+function saveAttendance(){localStorage.setItem(ATTEND_KEY,JSON.stringify(attendance))}
+function cleanBaseUrl(v){return String(v||'').trim().split('#')[0].split('?')[0];}
+function currentBaseUrl(){return location.href.split('#')[0].split('?')[0];}
+function getPublicBaseUrl(){
+  const input=$('publicUrlInput');
+  const typed=input?cleanBaseUrl(input.value):'';
+  const saved=cleanBaseUrl(localStorage.getItem(PUBLIC_URL_KEY)||'');
+  const embedded=cleanBaseUrl(EMBEDDED_PUBLIC_URL||'');
+  return typed || saved || embedded || currentBaseUrl();
+}
+function checkinUrl(){ return getPublicBaseUrl()+'?mode=checkin'; }
+function renderQR(){
+  const input=$('publicUrlInput');
+  const saved=cleanBaseUrl(localStorage.getItem(PUBLIC_URL_KEY)||EMBEDDED_PUBLIC_URL||'');
+  if(input && !input.value && saved) input.value=saved;
+  const url=checkinUrl();
+  const isLocal = location.protocol === 'file:' && !cleanBaseUrl((input&&input.value)||saved);
+  $('checkinUrl').innerHTML = isLocal
+    ? '<b style="color:#dc2626">현재 파일을 PC에서 직접 열고 있습니다.</b><br>휴대폰 QR에서 열리게 하려면 명단 반영 HTML을 웹에 게시한 뒤 https 주소를 위 칸에 입력하고 [게시주소 QR 반영]을 누르세요.<br><br>현재 임시 QR 주소: '+escapeHtml(url)
+    : escapeHtml(url);
+  $('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&data='+encodeURIComponent(url);
+}
+function renderAdmin(){
+  const q=($('searchInput').value||'').trim().toLowerCase(); const rows=students.filter(s=>!q||s.name.toLowerCase().includes(q)||s.dept.toLowerCase().includes(q));
+  $('totalCount').textContent=students.length; const att=students.filter(s=>attendance[s.id]).length; $('attendedCount').textContent=att; $('pendingCount').textContent=Math.max(0,students.length-att);
+  $('studentTbody').innerHTML=rows.map((s,i)=>`<tr><td>${i+1}</td><td><b>${escapeHtml(s.name)}</b></td><td>${escapeHtml(s.dept)}</td><td>${escapeHtml(s.phone)}</td><td>${escapeHtml(s.round)}</td><td>${attendance[s.id]?'<span class="status y">출석</span>':'<span class="status n">미출석</span>'}</td><td>${escapeHtml(attendance[s.id]||'')}</td><td><button class="btn light" onclick="markAttend('${s.id}')" style="height:30px;padding:0 8px">출석</button> <button class="btn red" onclick="deleteStudent('${s.id}')" style="height:30px;padding:0 8px">삭제</button></td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:30px">등록된 교육생이 없습니다.</td></tr>';
+}
+function renderCheckin(){
+  const q=($('checkSearch').value||'').trim().toLowerCase(); const rows=students.filter(s=>!q||s.name.toLowerCase().includes(q)||s.dept.toLowerCase().includes(q));
+  $('checkList').innerHTML=rows.map(s=>`<button class="pill" onclick="selectCheckName('${escapeHtml(s.name).replace(/'/g,'\\&#39;')}')">${escapeHtml(s.name)} ${s.dept?'- '+escapeHtml(s.dept):''}</button>`).join('') || '<div class="result warn">반영된 교육생 리스트가 없습니다.</div>';
+}
+window.selectCheckName=function(name){$('checkName').value=name.replace(/&#39;/g,"'"); $('checkName').focus();}
+window.markAttend=function(id){attendance[id]=new Date().toLocaleString('ko-KR'); saveAttendance(); renderAdmin();}
+window.deleteStudent=function(id){if(!confirm('해당 교육생을 삭제할까요?'))return; students=students.filter(s=>s.id!==id); delete attendance[id]; saveStudents(); saveAttendance(); renderAdmin();}
+function addStudent(){ const s=normalizeStudent({name:$('nameInput').value,dept:$('deptInput').value,phone:$('phoneInput').value,round:''}); if(!s.name){alert('성명을 입력해주세요.');return;} students.push(s); saveStudents(); $('nameInput').value='';$('deptInput').value='';$('phoneInput').value=''; renderAdmin();}
+function downloadBlob(filename,content,type='text/plain;charset=utf-8'){ const blob=new Blob([content],{type}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);}
+function downloadTemplate(){ const html='\ufeff<html><head><meta charset="utf-8"></head><body><table border="1"><tr><th>성명</th><th>소속</th><th>휴대폰/사번</th><th>차수</th></tr><tr><td>홍길동</td><td>인사총무팀</td><td>010-0000-0000</td><td>2차수</td></tr></table></body></html>'; downloadBlob('교육생_업로드_양식.xls',html,'application/vnd.ms-excel;charset=utf-8');}
+function tableToRows(text){
+  const doc=new DOMParser().parseFromString(text,'text/html'); const trs=[...doc.querySelectorAll('tr')]; if(!trs.length)return null;
+  return trs.map(tr=>[...tr.children].map(td=>td.textContent.trim())).filter(r=>r.some(Boolean));
+}
+function csvToRows(text){ const lines=text.replace(/^\ufeff/,'').split(/\r?\n/).filter(x=>x.trim()); return lines.map(line=>{let out=[],cur='',q=false; for(let i=0;i<line.length;i++){const c=line[i]; if(c==='"'){ if(q&&line[i+1]==='"'){cur+='"';i++;} else q=!q;} else if((c===','||c==='\t')&&!q){out.push(cur.trim());cur='';} else cur+=c;} out.push(cur.trim()); return out;});}
+function rowsToStudents(rows){ if(!rows||rows.length<2)return[]; const header=rows[0].map(x=>x.trim()); const idx=(names)=>{for(const n of names){const k=header.findIndex(h=>h.includes(n)); if(k>=0)return k;} return -1}; const ni=idx(['성명','이름','name']); const di=idx(['소속','부서','dept']); const pi=idx(['휴대폰/사번','휴대폰','사번','phone']); const ri=idx(['차수','round']); return rows.slice(1).map(r=>normalizeStudent({name:r[ni]||'',dept:di>=0?r[di]:'',phone:pi>=0?r[pi]:'',round:ri>=0?r[ri]:''})).filter(s=>s.name);}
+function uploadFile(file){ const reader=new FileReader(); reader.onload=()=>{ const text=String(reader.result||''); let rows=tableToRows(text)||csvToRows(text); const list=rowsToStudents(rows); if(!list.length){alert('업로드할 교육생을 찾지 못했습니다. 양식의 첫 행에 성명/소속/휴대폰/사번/차수 헤더가 있는지 확인해주세요.');return;} students=list; attendance={}; saveStudents(); saveAttendance(); renderAdmin(); alert(list.length+'명의 교육생 리스트가 반영되었습니다. QR 출석 화면에 반영하려면 [명단 반영 HTML 다운로드]를 눌러 새 HTML을 사용하세요.');}; reader.readAsText(file,'utf-8');}
+function downloadList(){ const csv='\ufeff성명,소속,휴대폰/사번,차수\n'+students.map(s=>[s.name,s.dept,s.phone,s.round].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'); downloadBlob('교육생_명단.csv',csv,'text/csv;charset=utf-8');}
+function downloadAttendance(){ const csv='\ufeff성명,소속,휴대폰/사번,차수,출석여부,출석시각\n'+students.map(s=>[s.name,s.dept,s.phone,s.round,attendance[s.id]?'출석':'미출석',attendance[s.id]||''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'); downloadBlob('출석이력.csv',csv,'text/csv;charset=utf-8');}
+function downloadHtmlWithList(){ let html='<!doctype html>\n'+document.documentElement.outerHTML; html=html.replace(/const EMBEDDED_STUDENTS = .*?;/s,'const EMBEDDED_STUDENTS = '+JSON.stringify(students,null,2)+';'); downloadBlob('교육생_QR_출석관리_명단반영.html',html,'text/html;charset=utf-8');}
+function doCheckin(){ const name=($('checkName').value||'').trim(); if(!name){$('checkResult').innerHTML='<div class="result warn">성명을 입력해주세요.</div>';return;} const matches=students.filter(s=>s.name===name); if(!matches.length){$('checkResult').innerHTML='<div class="result err">교육생 명단에서 '+escapeHtml(name)+' 님을 찾을 수 없습니다. 관리자에게 문의해주세요.</div>';return;} const s=matches[0]; const t=new Date().toLocaleString('ko-KR'); attendance[s.id]=t; saveAttendance(); $('checkResult').innerHTML='<div class="result">'+escapeHtml(s.name)+' 님 출석 인증이 완료되었습니다.<br>소속: '+escapeHtml(s.dept||'-')+'<br>인증시각: '+escapeHtml(t)+'</div>'; renderCheckin();}
+function bind(){
+  if($('addBtn')){$('addBtn').onclick=addStudent; $('templateBtn').onclick=downloadTemplate; $('exportListBtn').onclick=downloadList; $('downloadHtmlBtn').onclick=downloadHtmlWithList; $('downloadAttendanceBtn').onclick=downloadAttendance; $('resetAttendanceBtn').onclick=()=>{if(confirm('출석이력을 초기화할까요?')){attendance={};saveAttendance();renderAdmin();}}; $('deleteAllBtn').onclick=()=>{if(confirm('교육생 리스트와 출석이력을 모두 삭제할까요?')){students=[];attendance={};saveStudents();saveAttendance();renderAdmin();}}; $('fileInput').onchange=e=>{const f=e.target.files[0]; if(f) uploadFile(f); e.target.value='';}; $('searchInput').oninput=renderAdmin; $('openCheckinBtn').onclick=()=>location.href=checkinUrl(); $('copyUrlBtn').onclick=()=>navigator.clipboard.writeText(checkinUrl()).then(()=>alert('출석 링크를 복사했습니다.')); $('applyPublicUrlBtn').onclick=()=>{const v=cleanBaseUrl($('publicUrlInput').value); if(!/^https?:\/\//i.test(v)){alert('휴대폰에서 열 수 있는 https:// 또는 http:// 게시주소를 입력해주세요.');return;} localStorage.setItem(PUBLIC_URL_KEY,v); renderQR(); alert('QR 주소가 게시주소 기준으로 반영되었습니다.');}; $('clearPublicUrlBtn').onclick=()=>{localStorage.removeItem(PUBLIC_URL_KEY); $('publicUrlInput').value=''; renderQR();};}
+  if($('checkBtn')){$('checkBtn').onclick=doCheckin; $('checkName').addEventListener('keydown',e=>{if(e.key==='Enter')doCheckin()}); $('checkSearch').oninput=renderCheckin;}
+}
+function init(){ load(); const mode=new URLSearchParams(location.search).get('mode'); if(mode==='checkin'){ $('checkinPage').classList.remove('hidden'); renderCheckin(); } else { $('adminPage').classList.remove('hidden'); renderQR(); renderAdmin(); } bind();}
+init();
+</script>
+</body>
+</html>
